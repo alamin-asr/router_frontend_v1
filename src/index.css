@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    @apply text-gray-800 bg-white dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300;
+  }
+  h1,h2,h3,h4,h5,h6 { font-family: 'Rajdhani', sans-serif; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors duration-200 inline-block dark:bg-blue-600 dark:hover:bg-blue-500;
+  }
+  .btn-outline {
+    @apply border-2 border-blue-700 text-blue-700 font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 hover:text-white transition-colors duration-200 inline-block dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-600 dark:hover:text-white;
+  }
+  .section-title {
+    @apply text-4xl font-bold text-gray-900 mb-2 font-heading dark:text-white;
+  }
+  .section-subtitle {
+    @apply text-gray-500 text-lg mb-10 dark:text-gray-400;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-gray-100 shadow-sm p-6 dark:bg-gray-900 dark:border-gray-800;
+  }
+  .badge {
+    @apply text-xs font-semibold px-3 py-1 rounded-full;
+  }
+
+  /* Scroll reveal base states */
+  .reveal {
+    @apply opacity-0 translate-y-6 transition-all duration-700 ease-out;
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+  .reveal-left {
+    @apply opacity-0 -translate-x-6 transition-all duration-700 ease-out;
+  }
+  .reveal-left.visible {
+    @apply opacity-100 translate-x-0;
+  }
+  .reveal-right {
+    @apply opacity-0 translate-x-6 transition-all duration-700 ease-out;
+  }
+  .reveal-right.visible {
+    @apply opacity-100 translate-x-0;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+.dark ::-webkit-scrollbar-track { background: #1e293b; }
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+.dark .card-hover:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Circuit hero bg */
+.circuit-bg {
+  background-color: #1e3a8a;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Dot grid */
+.dot-grid {
+  background-image: radial-gradient(circle, #dbeafe 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .dot-grid {
+  background-image: radial-gradient(circle, #1e3a5f 1px, transparent 1px);
+}
+
+/* Toast animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-toast-in {
+  animation: toastIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* Flip card */
+.flip-card { perspective: 1000px; }
+.flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.flip-card:hover .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back { transform: rotateY(180deg); }
+
+/* Particle canvas */
+#particle-canvas {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1;
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; z-index: 9999;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  transition: width 0.1s linear;
+}
+
+/* Lightbox */
+.lightbox-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+  z-index: 9998; display: flex; align-items: center; justify-content: center;
+}
+@keyframes lightboxIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.lightbox-content { animation: lightboxIn 0.2s ease-out; }
+
+/* Chatbot */
+@keyframes chatSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.chat-window { animation: chatSlideUp 0.25s ease-out; }
+
+/* Calendar */
+.cal-day-event {
+  position: relative;
+}
+.cal-day-event::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+/* Stagger delay utilities */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+
+/* Typing cursor */
+@keyframes blink {
+  0%,50% { opacity: 1; }
+  51%,100% { opacity: 0; }
+}
+.cursor-blink {
+  display: inline-block;
+  width: 2px; height: 1em;
+  background: currentColor;
+  animation: blink 0.7s infinite;
+  vertical-align: middle;
+  margin-left: 2px;
+  border-radius: 1px;
+}
+
+/* Badge pulse for achievements */
+@keyframes badgePop {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.badge-pop { animation: badgePop 0.4s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* Skill bar animation */
+@keyframes fillBar {
+  from { width: 0; }
+}
+.skill-bar { animation: fillBar 1.2s cubic-bezier(0.4,0,0.2,1) both; }
+
+/* Tighter section spacing */
+.section-subtitle {
+  margin-bottom: 1.5rem !important;
+}
+
+/* Masonry layout helper */
+.masonry-grid {
+  column-fill: balance;
+}
+
+/* Slide transition for hero banner */
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
